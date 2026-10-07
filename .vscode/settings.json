@@ -1,0 +1,50 @@
+{
+  // ─────────────────────────────────────────────────────────────
+  // Dynamic-CMS — shared workspace settings
+  // Project has NO Prettier dependency: ESLint is the linter of
+  // record (eslint.config.mjs, flat config, ESLint 9).
+  // ─────────────────────────────────────────────────────────────
+
+  // Never format on save — no formatter is configured for this project.
+  // Code actions below still run on save (they are independent of formatting).
+  "editor.formatOnSave": false,
+
+  // On explicit save: run ESLint auto-fixes and organize imports.
+  // "explicit" = run only when you save manually (not on auto-save).
+  // Keys verified against current VS Code / ESLint extension docs.
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+
+  // ESLint may be used as a formatter (manual "Format Document" only,
+  // since editor.formatOnSave is false). Scoped to TS/TSX because the
+  // project has no other formatter; JS/JSX are left on VS Code defaults.
+  "eslint.format.enable": true,
+  "[typescript][typescriptreact]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+
+  // ── ESLint ──────────────────────────────────────────────────
+  // The project uses eslint.config.mjs (flat config) — never .eslintrc*.
+  "eslint.useFlatConfig": true,
+  // Single-root workspace: lint from the folder that holds eslint.config.mjs.
+  "eslint.workingDirectories": ["."],
+
+  // ── TypeScript ──────────────────────────────────────────────
+  // Use the workspace-pinned TypeScript 5.x (strict mode) instead of
+  // the VS Code built-in version, so editor matches `next build`.
+  "typescript.tsdk": "node_modules/typescript/lib",
+
+  // ── Search ──────────────────────────────────────────────────
+  // Keep generated/lockfile noise out of Quick Open / global search.
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/package-lock.json": true
+  },
+
+  // ── Terminal ────────────────────────────────────────────────
+  // New terminals start at the workspace root (npm scripts, next dev).
+  "terminal.integrated.cwd": "${workspaceFolder}"
+}

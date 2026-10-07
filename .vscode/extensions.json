@@ -1,0 +1,12 @@
+{
+  // Recommended extensions — VS Code prompts to install these on first open.
+  // All IDs verified against the Visual Studio Marketplace (2026-10-07).
+  "recommendations": [
+    "dbaeumer.vscode-eslint", // ESLint — linter of record (flat config, no Prettier)
+    "bradlc.vscode-tailwindcss", // Tailwind CSS IntelliSense (v4: detects @import "tailwindcss")
+    "mongodb.mongodb-vscode", // MongoDB for VS Code — browse the `pages` collection
+    "streetsidesoftware.code-spell-checker", // Code Spell Checker
+    "dsznajder.es7-react-js-snippets", // ES7+ React/Redux/React-Native snippets
+    "davidanson.vscode-markdownlint" // markdownlint — for README/CHANGELOG/docs
+  ]
+}

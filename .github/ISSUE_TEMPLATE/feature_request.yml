@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an idea or improvement for the Dynamic Next.js CMS starter
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement! Feature requests are welcome —
+        for large changes, please start a discussion first so we can align on direction.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What problem does this solve? Who benefits from it?
+      placeholder: As a user of the starter, I need... because...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Proposed solution
+      description: Describe what you would like to happen, as concretely as possible.
+      placeholder: I'd like a `SectionRenderer` fallback that renders unknown component names gracefully...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any alternative solutions or workarounds you have considered.
+      placeholder: Manually registering each component in SectionRenderer...
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Screenshots, links, code samples, or other references.
+    validations:
+      required: false

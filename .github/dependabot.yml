@@ -1,0 +1,29 @@
+# Dependabot: weekly update checks for npm dependencies and GitHub Actions.
+version: 2
+updates:
+  # Application dependencies (package.json / package-lock.json at repo root).
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    # Keep the PR backlog manageable.
+    open-pull-requests-limit: 10
+    groups:
+      # One PR for all minor/patch updates; majors stay individual so they
+      # get reviewed one breaking change at a time.
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  # Workflow action pins (actions/checkout, actions/setup-node, ...).
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      github-actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch

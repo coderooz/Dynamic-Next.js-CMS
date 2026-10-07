@@ -4,8 +4,8 @@ import FeatureGrid from './dynamic/FeatureGrid';
 import { SectionProps } from "@/types/Models";
 
 const COMPONENT_MAP: Record<string, React.ComponentType<Record<string, unknown>>> = {
-  Hero: Hero as React.ComponentType<Record<string, unknown>>,
-  FeatureGrid: FeatureGrid as React.ComponentType<Record<string, unknown>>,
+  Hero: Hero as unknown as React.ComponentType<Record<string, unknown>>,
+  FeatureGrid: FeatureGrid as unknown as React.ComponentType<Record<string, unknown>>,
 };
 
 export default function SectionRenderer({ section }: { section: SectionProps }) {

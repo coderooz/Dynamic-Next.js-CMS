@@ -1,0 +1,96 @@
+# CI for Dynamic-CMS (Next.js 16 + TypeScript 5 strict + MongoDB).
+#
+# Three independent jobs run in parallel on every PR and on pushes to main:
+#   lint       — ESLint 9 flat config
+#   typecheck  — tsc --noEmit
+#   build      — next build (needs a MongoDB service; see job comment)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel superseded runs for the same branch/PR to save runner minutes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: the workflow only needs to read the repository.
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run ESLint
+        run: npm run lint
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run TypeScript compiler
+        run: npm run typecheck
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # `next build` needs a live MongoDB:
+    #   - lib/db.ts throws at import time when MONGO_URI is unset
+    #   - generateStaticParams() in app/[slug]/page.tsx queries the DB
+    #   - app/page.tsx queries the DB (its empty-state branch renders on a
+    #     fresh database, so an empty DB is expected and fine here)
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          # Mapped to the default port so MONGO_URI below needs no rewrites.
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      MONGO_URI: mongodb://127.0.0.1:27017/ci
+      MONGO_DB_NAME: ci
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build with Next.js
+        run: npm run build

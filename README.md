@@ -1,6 +1,15 @@
 # Dynamic Next.js CMS (Server-Driven UI)
 
-This project is a **Server-Driven UI** starter built with **Next.js 15 (App Router)**, **MongoDB**, and **Tailwind CSS**. It allows you to define page layouts and content dynamically via a database without redeploying code.
+<div align="center">
+
+[![CI](https://github.com/coderooz/Dynamic-Next.js-CMS/actions/workflows/ci.yml/badge.svg)](https://github.com/coderooz/Dynamic-Next.js-CMS/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+</div>
+
+This project is a **Server-Driven UI** starter built with **Next.js 16 (App Router)**, **MongoDB**, and **Tailwind CSS**. It allows you to define page layouts and content dynamically via a database without redeploying code.
 
 The application fetches page configuration (metadata, layout order, component props) from MongoDB and maps them to React Server Components at runtime.
 
@@ -17,7 +26,7 @@ The application fetches page configuration (metadata, layout order, component pr
 
 ## 🛠️ Tech Stack
 
-* **Framework**: Next.js 15 (App Router)
+* **Framework**: Next.js 16 (App Router)
 * **Database**: MongoDB (Mongoose ODM)
 * **Styling**: Tailwind CSS
 * **Language**: TypeScript
@@ -87,7 +96,7 @@ The application uses a single collection (default: `pages`) where each document 
 
 ### 1. Prerequisites
 
-* Node.js 18+ installed.
+* **Node.js 20.9+** installed (Next.js 16 requirement) — **Node.js 22 LTS** recommended.
 * A MongoDB instance (Local or Atlas).
 
 ### 2. Environment Setup
@@ -97,9 +106,13 @@ Create a `.env.local` file in the root directory:
 ```env
 MONGO_URI=mongodb://localhost:27017/dynamicNextjs
 # Optional: Overrides the DB name in the URI
-MONGO_DB_NAME=dynamicNextjs 
+MONGO_DB_NAME=dynamicNextjs
 
 ```
+
+See `.env.example` for the full template, including `SETTINGS_ENCRYPTION_KEY`
+(encrypted settings vault) and the dashboard admin login (`AUTH_SECRET`,
+`ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` — escape `$` as `\$` in the bcrypt hash).
 
 ### 3. Install Dependencies
 
@@ -117,6 +130,15 @@ npm run dev
 
 * **Home Page (`/`)**: Displays a list of all pages found in the database.
 * **Dynamic Pages (`/[slug]`)**: Renders the specific layout defined in the database for that slug.
+* **UserDev Dashboard (`/dashboard`)**: Sign in with the admin credentials from
+  `.env.local` to see site stats and manage runtime API keys under
+  **Environment** — stored encrypted, live without redeploys.
+
+> **Seeding:** there is no `npm run seed` script yet (tracked in the issue
+> tracker). Until it lands, insert a page document manually — e.g. with
+> `mongosh` or MongoDB Compass — using the schema shape shown in
+> [Database Schema](#database-schema) above. If the home page shows
+> *"No Pages Found"*, your database is empty or `MONGO_URI` is wrong.
 
 ---
 
@@ -140,7 +162,7 @@ const COMPONENT_MAP = {
 
 ```
 
-1. **Update Database**:
+3. **Update Database**:
 Add a section to your MongoDB document with `component: "MyNewBlock"`.
 
 ---
@@ -149,3 +171,25 @@ Add a section to your MongoDB document with `component: "MyNewBlock"`.
 
 * **Revalidation**: The `revalidate` constant in `app/[slug]/page.tsx` controls ISR timing (default: `10` seconds).
 * **DB Connection**: `lib/db.ts` handles connection caching to prevent exhausting connections during hot-reloads in development.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and setup, and note that this project follows a [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## 🔒 Security
+
+Please report security vulnerabilities **privately** — see [SECURITY.md](SECURITY.md). Do not open public issues for security reports.
+
+## 📖 Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for a list of notable changes.
+
+## ✨ Community
+
+If you find this starter useful, you can support the maintainer on [Buy Me a Coffee](https://buymeacoffee.com/coderooz).

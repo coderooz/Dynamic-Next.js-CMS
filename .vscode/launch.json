@@ -1,0 +1,56 @@
+{
+  // Dynamic-CMS — debugging configurations (F5 / Run and Debug panel)
+  //
+  // NOTE (App Router): Server Components (app/page.tsx, app/[slug]/page.tsx,
+  // app/layout.tsx), Server Actions and route handlers all execute inside the
+  // Next.js **server** process. To step through them, use
+  // "Next.js: debug server-side" or "Next.js: debug full stack" and set
+  // breakpoints in your .tsx files — no extra setup needed: the node-terminal
+  // debug type runs `npm run dev` with the Node inspector already attached
+  // (a separate NODE_OPTIONS=--inspect variant is not required).
+  //
+  // Pure browser-side code (client components — none are marked "use client"
+  // in this project yet) is debugged in Chrome via "Next.js: debug client-side".
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Server process: routes, Server Components, lib/db.ts, Mongoose.
+      "name": "Next.js: debug server-side",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      // Browser side: attach VS Code's debugger to a Chrome instance that was
+      // started with remote debugging, e.g.:
+      //   chrome.exe --remote-debugging-port=9222 http://localhost:3000
+      // (On first run you will be asked to trust the browser debug adapter.)
+      // If you don't want to launch Chrome manually, use
+      // "Next.js: debug full stack" below — it attaches automatically.
+      "name": "Next.js: debug client-side",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      // Convenience: starts the dev server AND opens/attaches Chrome as soon
+      // as Next prints its "Local:" URL. Debugs server + client in one session.
+      "name": "Next.js: debug full stack",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "action": "debugWithChrome",
+        "cwd": "${workspaceFolder}",
+        "killOnStop": true,
+        "pattern": "- Local:.+(https?://.+)"
+      }
+    }
+  ]
+}

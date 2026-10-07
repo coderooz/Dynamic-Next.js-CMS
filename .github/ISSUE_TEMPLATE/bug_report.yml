@@ -1,0 +1,68 @@
+name: Bug report
+description: Report a bug to help us improve the Dynamic Next.js CMS starter
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+
+        > **⚠️ Security issues are not handled here.**
+        > Please do **not** open a public issue for vulnerabilities. Follow the
+        > private reporting process in [SECURITY.md](https://github.com/coderooz/Dynamic-Next.js-CMS/blob/main/SECURITY.md)
+        > instead (email: contact@coderooz.in).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you observed.
+      placeholder: When I visit `/[slug]`, the SectionRenderer throws an error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: What did you expect to happen?
+      description: Describe the behaviour you expected instead.
+      placeholder: The page should render the Hero section with the stored props.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps that reliably trigger the problem.
+      placeholder: |
+        1. Seed/insert a page document with slug `home`
+        2. Run `npm run dev`
+        3. Visit `http://localhost:3000/home`
+        4. See the error
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Where the bug occurs. Please fill in every field you can.
+      value: |
+        - OS:
+        - Node version:
+        - Package manager (npm/pnpm/yarn/bun):
+        - Browser (if frontend-related):
+        - Next.js version:
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Screenshots, logs, error stack traces, or anything else that helps.
+      placeholder: Paste any relevant console/server output here.
+    validations:
+      required: false

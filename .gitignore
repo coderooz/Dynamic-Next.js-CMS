@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local-only secrets — never commit or push
+.credentials
 
 # vercel
 .vercel
@@ -40,5 +44,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-#editor
-.vscode/
+#editor — shared VS Code config is committed; personal state stays ignored
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
